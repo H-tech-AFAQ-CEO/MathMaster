@@ -1,1 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MathMaster – Learn and practise math on your phone</title>
+<meta name="description" content="MathMaster is a free Android app with 100 levels across 10 topics, a formula library that works offline, a calculator, a symbolic solver, daily challenges and progress tracking.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5ff; --surface:#ffffff; --ink:#1b1740; --muted:#5b5780;
+  --brand:#4f46e5; --brand-2:#7c3aed; --line:#e1def7; --soft:#ece9ff; --accent:#ffb84d;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#120f2b; --surface:#1b1740; --ink:#f1efff; --muted:#aaa5d6; --line:#2e2862; --soft:#262157; --brand:#8b84ff; --brand-2:#a78bfa}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:700;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
 
+header{padding:18px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--ink);text-decoration:none}
+.logo i{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-style:normal;font-size:1.2rem}
+nav{display:flex;gap:22px}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--brand)}
+@media(max-width:640px){nav a:not(.keep){display:none}}
+
+.btn{display:inline-block;background:var(--brand);color:#fff;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--brand-2)}
+.btn.alt{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+.btn.alt:hover{background:var(--soft)}
+
+.hero{padding:40px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero p.lead{font-size:1.2rem;color:var(--muted);margin:20px 0 28px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{margin-top:22px;color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+.solver{background:linear-gradient(160deg,var(--brand),var(--brand-2));color:#fff;border-radius:28px;padding:28px;box-shadow:0 24px 50px -24px rgba(79,70,229,.7)}
+.solver h3{font-size:1.3rem}
+.solver .sub{opacity:.85;font-size:.95rem;margin:4px 0 18px}
+.eq{font-family:var(--display);font-size:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:18px}
+.eq input{width:64px;font:inherit;font-size:1.2rem;text-align:center;padding:8px 4px;border-radius:10px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff}
+.eq input:focus{border-color:#fff;outline:none}
+.result{background:rgba(255,255,255,.16);border-radius:16px;padding:16px 18px;min-height:76px}
+.result b{font-family:var(--display);font-size:1.25rem}
+.result small{display:block;opacity:.85;margin-top:2px}
+.note{font-size:.85rem;opacity:.8;margin-top:12px}
+
+section{padding:64px 0}
+.head{max-width:36em;margin-bottom:34px}
+.head p{color:var(--muted);margin-top:10px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card p{color:var(--muted);margin-top:8px;font-size:.98rem}
+.card .ic{font-family:var(--display);font-size:1.6rem;font-weight:800;color:var(--brand);display:block;margin-bottom:10px}
+.card.big{grid-column:span 2;background:var(--soft);border-color:transparent}
+@media(max-width:560px){.card.big{grid-column:auto}}
+
+.topics{display:flex;flex-wrap:wrap;gap:10px}
+.topics span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500}
+
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.levels div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.levels b{display:block;font-family:var(--display)}
+.levels span{color:var(--muted);font-size:.9rem}
+
+.ad{margin:10px auto;max-width:728px;min-height:90px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--muted);margin-top:10px}
+
+.final{text-align:center;background:linear-gradient(160deg,var(--brand),var(--brand-2));color:#fff;border-radius:32px;padding:56px 24px}
+.final p{opacity:.9;margin:12px 0 26px}
+.final .btn{background:#fff;color:#2d2480}
+
+footer{padding:40px 0 50px;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer a{margin-right:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><i>M</i>MathMaster</a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#levels">Levels</a>
+      <a href="#faq">FAQ</a>
+      <a class="keep" href="privacy-policy.html">Privacy policy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Get better at math, one level at a time.</h1>
+        <p class="lead">MathMaster is a free Android app for learning and practising math. Work through 100 levels, look up formulas offline, and solve equations with built-in tools.</p>
+        <div class="cta">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.afaq.mathmaster.app" target="_blank" rel="noopener">Get it on Google Play</a>
+          <a class="btn alt" href="#features">See what’s inside</a>
+        </div>
+        <p class="meta">Rated for 3+ · For primary school to adult learners · No account needed</p>
+      </div>
+
+      <div class="solver" aria-labelledby="sv">
+        <h3 id="sv">Try the quadratic solver</h3>
+        <p class="sub">The same tool in the app. It works offline.</p>
+        <div class="eq" role="group" aria-label="Quadratic equation coefficients">
+          <input id="a" type="number" value="1" aria-label="a" step="any">x² +
+          <input id="b" type="number" value="-5" aria-label="b" step="any">x +
+          <input id="c" type="number" value="6" aria-label="c" step="any"> = 0
+        </div>
+        <div class="result" id="out" aria-live="polite"></div>
+        <p class="note">Change the numbers to see the roots update.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ad" role="complementary" aria-label="Advertisement"><!-- Ad slot: paste your ad code here -->Ad space</div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head">
+        <h2>Learn, practise and look things up in one app</h2>
+        <p>Everything is built around short, daily sessions that fit between classes.</p>
+      </div>
+      <div class="grid">
+        <div class="card big">
+          <span class="ic">100</span>
+          <h3>100 levels across 10 topics</h3>
+          <p>Start with basic math and fractions and move up step by step. Earn XP and stars as you clear each level.</p>
+        </div>
+        <div class="card">
+          <span class="ic">∑</span>
+          <h3>Formula library</h3>
+          <p>Key formulas for algebra, geometry and more. It works offline, so it’s there when you’re not.</p>
+        </div>
+        <div class="card">
+          <span class="ic">🔥</span>
+          <h3>Streaks and badges</h3>
+          <p>Set a daily goal, keep your streak going and unlock achievements as you improve.</p>
+        </div>
+        <div class="card">
+          <span class="ic">?</span>
+          <h3>Daily challenge</h3>
+          <p>Five fresh math questions every day, plus a concept of the day to read.</p>
+        </div>
+        <div class="card">
+          <span class="ic">⏱</span>
+          <h3>Quizzes your way</h3>
+          <p>Take a daily quiz, a timed quiz or a 60-second sprint. Review your mistakes and bookmarked questions later.</p>
+        </div>
+        <div class="card">
+          <span class="ic">×</span>
+          <h3>Calculator and converter</h3>
+          <p>Type an expression or a unit conversion and get the answer.</p>
+        </div>
+        <div class="card">
+          <span class="ic">x=</span>
+          <h3>Symbolic solver</h3>
+          <p>Simplify, factor, differentiate and integrate expressions.</p>
+        </div>
+        <div class="card">
+          <span class="ic">7</span>
+          <h3>Prime factorisation</h3>
+          <p>Break any number into primes in a tap. Works offline too.</p>
+        </div>
+        <div class="card">
+          <span class="ic">W</span>
+          <h3>Knowledge search</h3>
+          <p>Look up any math concept with results from Wikipedia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="levels">
+    <div class="wrap">
+      <div class="head">
+        <h2>Made for every learner</h2>
+        <p>Pick your education level when you create your profile, choose an avatar and set a daily goal of 10, 20 or 30 questions.</p>
+      </div>
+      <div class="levels">
+        <div><b>Primary</b><span>Build the basics</span></div>
+        <div><b>Middle school</b><span>Fractions and beyond</span></div>
+        <div><b>High school</b><span>Algebra and geometry</span></div>
+        <div><b>College</b><span>Go deeper</span></div>
+        <div><b>Adult learner</b><span>Refresh your skills</span></div>
+      </div>
+      <h3 style="margin:36px 0 14px">Topics include</h3>
+      <div class="topics">
+        <span>Basic math</span><span>Fractions</span><span>Algebra</span><span>Geometry</span><span>Logarithms</span><span>Exponents</span><span>Equations</span><span>Number theory</span><span>Percentages</span><span>Mixed review</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad" role="complementary" aria-label="Advertisement"><!-- Ad slot: paste your ad code here -->Ad space</div>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="head"><h2>Questions and answers</h2></div>
+      <details open>
+        <summary>Is MathMaster free?</summary>
+        <p>Yes. You can download it from Google Play and start learning right away.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>No. There’s no sign-up. You create a simple profile with a name, level and avatar, and it is saved on your device.</p>
+      </details>
+      <details>
+        <summary>Does it work offline?</summary>
+        <p>The quiz, levels, formula library, quadratic solver and prime factorisation work offline. The daily challenge, knowledge search and online calculators need an internet connection.</p>
+      </details>
+      <details>
+        <summary>Where is my progress saved?</summary>
+        <p>Your name, scores, levels and bookmarks are stored on your phone. You can copy your data as text or reset your progress anytime from the app.</p>
+      </details>
+      <details>
+        <summary>Is it suitable for children?</summary>
+        <p>Yes. MathMaster is rated 3+ and designed for learners of all ages. We encourage parents to supervise use of the online features. Read the full <a href="privacy-policy.html">privacy policy</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <h2>Start your first level today</h2>
+        <p>Free on Google Play for your Android devices.</p>
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.afaq.mathmaster.app" target="_blank" rel="noopener">Get it on Google Play</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="mailto:mailtoafaq46@gmail.com">Support: mailtoafaq46@gmail.com</a>
+    </div>
+    <div>© 2026 MathMaster by H-Tech Sol. (HTS – Honestopedia Tech Sol.)</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var a=document.getElementById('a'),b=document.getElementById('b'),c=document.getElementById('c'),out=document.getElementById('out');
+  function fmt(n){return String(Math.round(n*10000)/10000)}
+  function solve(){
+    var A=parseFloat(a.value),B=parseFloat(b.value),C=parseFloat(c.value);
+    if([A,B,C].some(isNaN)){out.innerHTML='<b>Enter all three numbers</b>';return}
+    if(A===0){
+      out.innerHTML=B===0?'<b>Not an equation</b><small>Set a or b to a non-zero value.</small>':'<b>x = '+fmt(-C/B)+'</b><small>With a = 0 this is a linear equation.</small>';return}
+    var d=B*B-4*A*C;
+    if(d>0){var s=Math.sqrt(d);out.innerHTML='<b>x = '+fmt((-B+s)/(2*A))+' or x = '+fmt((-B-s)/(2*A))+'</b><small>Discriminant '+fmt(d)+': two real roots.</small>'}
+    else if(d===0){out.innerHTML='<b>x = '+fmt(-B/(2*A))+'</b><small>Discriminant 0: one repeated root.</small>'}
+    else{var re=-B/(2*A),im=Math.sqrt(-d)/(2*A);out.innerHTML='<b>No real roots</b><small>Discriminant '+fmt(d)+'. Complex roots: '+fmt(re)+' ± '+fmt(Math.abs(im))+'i</small>'}
+  }
+  [a,b,c].forEach(function(i){i.addEventListener('input',solve)});
+  solve();
+})();
+</script>
+</body>
+</html>
